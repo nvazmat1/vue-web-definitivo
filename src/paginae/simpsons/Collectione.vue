@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { Card, CardContent } from '@/components/ui/card'
-import { computed, ref } from 'vue'
-import { characters, type Character } from './data'
+import { computed, ref } from 'vue';
+import { characters, type Character } from './data';
+import { useRouter } from 'vue-router';
+
+
+const router = useRouter()
 
 
 const inPagina = 6
@@ -44,7 +48,11 @@ const paginaNumeris: number[] = [...Array(totalPaginae) ].map((_, i) => i + 1)
     v-for="character in listaSimpsons"
     :key="character.id"
     >
-      <CardContent class="flex flex-col items-center px-0 w-full gap-1">
+      <CardContent 
+      @click="router.push(`/simpsons/gallery/${character.id}`)"
+
+        class="flex flex-col items-center px-0 w-full gap-1"
+        >
         <img
           :src="`/imagines/simpsons/${character.imago}`"
           class="w-48 h-42 object-cover object-top mt-2 bg-simpsons-yellow border border-black rounded-t-md"
@@ -53,9 +61,6 @@ const paginaNumeris: number[] = [...Array(totalPaginae) ].map((_, i) => i + 1)
         <h2 class="font-medium text-black text-lg">{{ character.nomen }}</h2>
       </CardContent>
     </Card>
-
-
-      
 </div>
 
     <div class="mt-12 flex items-center justify-center gap-2">
