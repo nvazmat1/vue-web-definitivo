@@ -58,68 +58,74 @@ const selectCharacter = (id: string) => {
 </script>
 
 <template>
-
-   <Popover v-model:open="open">
-    <PopoverTrigger as-child>
-      <Button
-        variant="outline"
-        role="combobox"
-        :aria-expanded="open"
-        class="w-[200px] justify-between"
-      >
-        {{ selectedLabel }}
-        <ChevronsUpDownIcon class="ml-2 h-4 w-4 shrink-0 opacity-50" />
-      </Button>
-    </PopoverTrigger>
-    <PopoverContent class="w-[200px] p-0">
-      <Command>
-        <CommandInput placeholder="Buscar personaje..." />
-        <CommandList>
-        <CommandEmpty>No se encontró ningún personaje.</CommandEmpty>
-          <CommandGroup>
-            <CommandItem
-              v-for="simpson in simpsons"
-              :key="simpson.value"
-              :value="simpson.value"
-              @select="selectCharacter(simpson.value)"
-            >
-              <CheckIcon
-                :class="cn(
-                  'mr-2 h-4 w-4',
-                  value === simpson.value ? 'opacity-100' : 'opacity-0',
-                )"
-              />
-              {{ simpson.label }}
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>
-    </PopoverContent>
-  </Popover>  
-
-  <section
+  <div
     v-if="character"
-    class="flex flex-col gap-8 px-6 py-2 md:flex-row md:items-start md:justify-between"
+    class="mx-auto my-8 w-full max-w-page px-5"
   >
-    <div class="min-w-0 flex-1 pt-6">
-      <h1 class="titulus-quote">{{ character.nomen }}</h1>
+    <div class="mb-8">
 
-      <div class="info-quote">
-        <p class="descriptione">{{ character.descriptione }}</p>
-
-        <div class="arca-quote" @click="router.push('/simpsons/gallery')">
-          <p class="quote">«{{ character.quote }}»</p>
-        </div>
-      </div>
+      <label class="block text-lg font-semibold mg-2 text-gray-800">Buscar Personaje: </label>
+      <Popover v-model:open="open">
+        <PopoverTrigger as-child>
+          <Button
+            variant="outline"
+            role="combobox"
+            :aria-expanded="open"
+            class="w-[200px] justify-between bg-red-500 hover:bg-simpsons-yellow text-white border-2 border-black font-semibold shadow-md"
+          >
+            {{ selectedLabel }}
+            <ChevronsUpDownIcon class="ml-2 h-4 w-4 shrink-0 opacity-50" />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent class="w-[200px] p-0 border-2 border-black bg-white">
+          <Command>
+            <CommandInput placeholder="Buscar..." class="border-2 border-gray-200"/>
+            <CommandList>
+              <CommandEmpty>No se encontró</CommandEmpty>
+              <CommandGroup>
+                <CommandItem
+                  v-for="simpson in simpsons"
+                  :key="simpson.value"
+                  :value="simpson.value"
+                  @select="selectCharacter(simpson.value)"
+                  class="data-[highlighted]:bg-black data-[highlighted]:text-white cursor-pointer"
+                >
+                  <CheckIcon
+                    :class="cn(
+                      'mr-2 h-4 w-4',
+                      value === simpson.value ? 'opacity-100' : 'opacity-0',
+                    )"
+                  />
+                  {{ simpson.label }}
+                </CommandItem>
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      </Popover>
     </div>
 
-    <figure class="figure-quote">
-      <img
-        :src="`/imagines/simpsons/${character.imago}`"
-        :alt="character.nomen"
-      >
-    </figure>
-  </section>
+    <section class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+      <div class="min-w-0 w-full max-w-[57rem] flex-1">
+        <h1 class="titulus-quote">{{ character.nomen }}</h1>
+
+        <div class="info-quote">
+          <p class="descriptione">{{ character.descriptione }}</p>
+
+          <div class="arca-quote" @click="router.push('/simpsons/gallery')">
+            <p class="quote">«{{ character.quote }}»</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="figure-quote mx-auto lg:mx-0">
+        <img
+          :src="`/imagines/simpsons/${character.imago}`"
+          :alt="character.nomen"
+        >
+      </figure>
+    </section>
+  </div>
 
   <p v-else class="p-6">No se encontró ese personaje.</p>
 </template>
@@ -127,29 +133,30 @@ const selectCharacter = (id: string) => {
 <style scoped>
 .titulus-quote {
   margin-bottom: 1.25rem;
-  font-size: 2.5rem;
+  font-size: 3.5rem;
   font-weight: 700;
   line-height: 1;
 }
 
 .descriptione {
-  max-width: 48rem;
-  margin-bottom: 2rem;
-  font-size: 1.25rem;
+  max-width: 57rem;
+  margin-bottom: 2.5rem;
+  font-size: 1.5rem;
   font-weight: 300;
-  line-height: 1.75rem;
+  line-height: 2.35rem;
 }
 
 .arca-quote {
   display: flex;
-  max-width: 48rem;
+  width: 100%;
+  max-width: 57rem;
   min-height: 6.5rem;
   align-items: center;
   justify-content: center;
   border: 1px solid black;
   border-radius: 0.35rem;
   background-color: rgb(239 68 68);
-  padding: 1rem 1.25rem;
+  padding: 1.5rem 1.75rem;
   cursor: pointer;
 }
 
@@ -157,28 +164,28 @@ const selectCharacter = (id: string) => {
   margin: 0;
   color: white;
   text-align: center;
-  font-size: 1.8rem;
+  font-size: 2.25rem;
   font-weight: 300;
-  line-height: 2.2rem;
+  line-height: 1.35;
 }
 
 .figure-quote {
   display: flex;
-  flex: 0 0 12rem;
+  flex: 0 0 15rem;
   justify-content: center;
   margin: 0;
 }
 
 .figure-quote > img {
   display: block;
-  width: 12rem;
+  width: 15rem;
   height: auto;
   object-fit: contain;
 }
 
 @media (max-width: 767px) {
   .figure-quote > img {
-    width: min(12rem, 75vw);
+    width: min(15rem, 75vw);
   }
 }
 </style>

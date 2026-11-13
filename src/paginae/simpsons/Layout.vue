@@ -6,10 +6,10 @@ import LogoSimpsons from '@/components/ui/LogoSimpsons.vue'
 <template>
   <div class="flex min-h-screen flex-col">
     <header class="w-full border-b border-black bg-simpsons-yellow">
-      <div class="flex h-14 w-full items-center justify-between px-6">
-        <LogoSimpsons estilus="w-24 h-auto" />
+      <div class="mx-auto flex h-24 w-full max-w-page items-center justify-between px-6">
+        <LogoSimpsons estilus="w-40 h-auto" />
 
-        <nav class="flex items-center gap-5 text-sm">
+        <nav class="flex items-center gap-8 text-base">
           <RouterLink to="/simpsons/gallery" active-class="font-bold">
             Characters
           </RouterLink>
@@ -20,7 +20,7 @@ import LogoSimpsons from '@/components/ui/LogoSimpsons.vue'
             as-child
             variant="tertiarius"
             size="elongatis"
-            class="h-7 w-16 justify-center border border-black bg-simpsons-red px-2 text-sm hover:bg-simpsons-yellow focus:bg-simpsons-red"
+            class="h-9 w-20 justify-center border border-black bg-simpsons-red px-3 text-base hover:bg-simpsons-yellow focus:bg-simpsons-red"
           >
             <RouterLink to="/">Exit</RouterLink>
           </Button>
