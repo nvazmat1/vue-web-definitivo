@@ -1,5 +1,34 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+
+const dialogApertaEst = ref<boolean>(false)
+const quaestio = ref<string>("")
+
+const router = useRouter()
+
+const adIndecisionem = () => {
+  const textusItinerans = quaestio.value.trim()
+
+  if (textusItinerans.length > 0 && textusItinerans.endsWith('?')) {
+    dialogApertaEst.value = false
+    void router.push({
+      path: '/indecision',
+      state: { quaestio: textusItinerans },
+    })
+  }
+}
+
 
 </script>
 
@@ -20,9 +49,36 @@ import { Button } from '@/components/ui/button'
 
 
     <div class="scale-z-10">
-      <Button a-child variant="domus" class="mr-2">
+      <!--<Button a-child variant="domus" class="mr-2">
          <RouterLink to="/indecision">Sí o no</RouterLink>
-       </Button>
+       </Button>-->
+
+                <Dialog 
+                  :open="dialogApertaEst" 
+                  @update:open="dialogApertaEst = $event"
+                >
+              <DialogTrigger as-child>
+                <Button a-child variant="domus" class="mr-2">
+                  Sí o No
+                </Button>
+              </DialogTrigger>
+              <DialogContent class="sm:max-w-[425px] bg-domus-navy text-white border-domus-cyan">
+                <DialogHeader>
+                  <DialogTitle class="text-white">Pregúntame</DialogTitle>
+                  <DialogDescription class="text-gray-300">
+                    No sigas con tus dudas, yo te responderé SÍ O NO.
+                  </DialogDescription>
+                </DialogHeader>
+                
+                <div class="mt-4">
+                  <Input class="bg-domus-navy-input text-white placeholder:text-gray-400" placeholder="Escribe aquítu pregunta..."
+                    v-model="quaestio"
+                    @keydown.enter.prevent="adIndecisionem"
+                  />
+                  
+                </div>
+              </DialogContent>
+          </Dialog>
      
        <Button a child variant="domus" class="mr-2">
          <RouterLink to="/batman">Batman</RouterLink>

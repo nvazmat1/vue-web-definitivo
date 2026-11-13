@@ -105,7 +105,7 @@ const selectCharacter = (id: string) => {
       </Popover>
     </div>
 
-    <section class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+    <section class="flex flex-col gap-8 xl:flex-row xl:items-center xl:justify-between">
       <div class="min-w-0 w-full max-w-[57rem] flex-1">
         <h1 class="titulus-quote">{{ character.nomen }}</h1>
 
@@ -118,7 +118,7 @@ const selectCharacter = (id: string) => {
         </div>
       </div>
 
-      <figure class="figure-quote mx-auto lg:mx-0">
+      <figure class="figure-quote mx-auto xl:mx-0">
         <img
           :src="`/imagines/simpsons/${character.imago}`"
           :alt="character.nomen"
