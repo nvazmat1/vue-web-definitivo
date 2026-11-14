@@ -1,6 +1,15 @@
 <script setup lang="ts">
+import { Heart } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import LogoSimpsons from '@/components/ui/LogoSimpsons.vue'
+import { useFavoritosStore } from '@/stores/useFavoritos';
+import { storeToRefs } from 'pinia';
+
+const favoritosStore = useFavoritosStore()
+
+const { totalFavoritos } = storeToRefs(favoritosStore)
+
+
 </script>
 
 <template>
@@ -15,13 +24,22 @@ import LogoSimpsons from '@/components/ui/LogoSimpsons.vue'
     <div>
       <strong>This is an unofficial app (even though it looks so cool!)</strong>
     </div>
-    <div class="mt-8 flex gap-5">
+    <div class="mt-8 flex gap-5 justify-center items-center">
       <Button as-child variant="tertiarius" size="elongatis">
         <RouterLink to="/">Exit</RouterLink>
       </Button>
       <Button as-child variant="tertiarius" size="elongatis">
         <RouterLink to="/simpsons/about">Enter</RouterLink>
       </Button>
+
+      <div class="flex items-center gap-2 text-black">
+        <Heart class="w-7 h-7 fill-simpsons-red text-simpsons-red" />
+        <span>
+          {{ totalFavoritos }}
+        </span>
+
+      </div>
+
     </div>
 
     <div class="flex gap-12">

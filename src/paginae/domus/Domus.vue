@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { Heart } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -11,6 +12,8 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { useFavoritosStore } from '@/stores/useFavoritos'
+import { storeToRefs } from 'pinia'
 
 const dialogApertaEst = ref<boolean>(false)
 const quaestio = ref<string>("")
@@ -28,6 +31,9 @@ const adIndecisionem = () => {
     })
   }
 }
+
+const favoritosStore = useFavoritosStore()
+const { totalFavoritos } = storeToRefs(favoritosStore)
 
 
 </script>
@@ -48,7 +54,7 @@ const adIndecisionem = () => {
       </p>
 
 
-    <div class="scale-z-10">
+    <div class="scale-z-10 flex items-center justify-center">
       <!--<Button a-child variant="domus" class="mr-2">
          <RouterLink to="/indecision">Sí o no</RouterLink>
        </Button>-->
@@ -91,6 +97,17 @@ const adIndecisionem = () => {
        <Button a child variant="domus" class="mr-2">
          <a href="https://www.upv.es">UPV</a>
        </Button>
+
+        <Button type="button" variant="domus" class="mr-2 bg-simpsons-red transition-all hover:bg-simpsons-red/80">
+          <RouterLink to="" class="flex items-center gap-2">
+          <Heart class="h-5 w-5 fill-current text-white" />
+          Favoritos
+          <span class="absolute -top-3 -right-2 w-6.5 h-6.5 bg-yellow-400 text-black text-base font-bold rounded-full flex items-center justify-center">
+            {{ totalFavoritos }}
+          </span>
+          </RouterLink>
+        </Button>
+       
 
     </div>
   </div>
