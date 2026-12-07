@@ -58,6 +58,9 @@ const { totalFavoritos } = storeToRefs(favoritosStore)
       <!--<Button a-child variant="domus" class="mr-2">
          <RouterLink to="/indecision">Sí o no</RouterLink>
        </Button>-->
+             <Button a child variant="domus" class="mr-2">
+                <RouterLink to="/canvas">Canvas</RouterLink>
+                </Button>
 
                 <Dialog 
                   :open="dialogApertaEst" 
